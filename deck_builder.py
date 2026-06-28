@@ -7,7 +7,7 @@ Construit un deck Anki à partir d'une liste de cartes.
 import genanki
 
 from models import basic_model, cloze_model
-from cards import BasicCard, ClozeCard
+from card_types import BasicCard, ClozeCard
 
 # ---------------------------------------------------------
 # ID FIXE DU DECK

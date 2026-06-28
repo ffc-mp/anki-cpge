@@ -1,23 +1,17 @@
-"""
-main.py
+from pdf_tools.pdf_reader import PDFReader
 
-Point d'entrée du projet.
-"""
+PDF = "cours/Chap1 Filtrage analogique d'un signal périodique.pdf"
 
-from pathlib import Path
+reader = PDFReader(PDF)
 
-from cards import cards
-from deck_builder import build
+print("=" * 60)
+print("LECTURE DU PDF")
+print("=" * 60)
 
+print(f"Nombre de pages : {reader.page_count}")
 
-# Création du dossier output s'il n'existe pas
-Path("output").mkdir(exist_ok=True)
+print("\nPremiers caractères de la page 1 :\n")
 
-# Génération du deck
-build(
-    cards=cards,
-    deck_name="MP - Filtrage analogique",
-    output_file="output/Filtrage_Analogique.apkg"
-)
+texte = reader.get_page_text(0)
 
-print("\nTerminé !")
+print(texte[:2000])
